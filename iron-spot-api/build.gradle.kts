@@ -3,17 +3,17 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath("org.jooq:jooq-codegen:3.21.9")
+        classpath("org.jooq:jooq-codegen:3.21.10")
         classpath("org.testcontainers:testcontainers:1.21.4")
         classpath("org.testcontainers:postgresql:1.21.4")
-        classpath("org.postgresql:postgresql:42.7.14")
+        classpath("org.postgresql:postgresql:42.7.15")
         classpath("org.slf4j:slf4j-nop:2.0.20")
     }
 }
 
 plugins {
     java
-    id("org.springframework.boot") version "4.1.2"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
 }
 
@@ -58,7 +58,7 @@ dependencies {
     implementation("com.github.ben-manes.caffeine:caffeine")
 
     // JOOQ — pin to match generated code version
-    implementation("org.jooq:jooq:3.21.9")
+    implementation("org.jooq:jooq:3.21.10")
 
     // OpenAPI (SpringDoc) — 3.x required for Spring Boot 4.x / Spring Framework 7.x
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
@@ -103,7 +103,7 @@ dependencies {
     // Spring Boot 3.x's `WebClientCustomizer` in its auto-config, which Spring Boot 4 reorganised
     // away. We init Sentry manually in SentryConfig and bridge unhandled exceptions through
     // GlobalExceptionHandler. Revisit when Sentry ships a Spring Boot 4 starter.
-    implementation("io.sentry:sentry:8.65.1")
+    implementation("io.sentry:sentry:8.67.0")
     // Structured JSON encoder for Logback — used in prod profile via logback-spring.xml.
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
 
