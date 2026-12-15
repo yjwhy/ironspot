@@ -373,6 +373,31 @@ Duplicates A1 (same finding from PI lens — query string credentials leak via p
 
 ---
 
+## §M. Post-audit findings (2026-12)
+
+Discovered after the 2026-05 sweep. Separate numbering so the accounting above stays intact.
+
+### 🟡 M1 (accepted risk — deferred, needs `supabase_admin`). `public.spatial_ref_sys` writable by `anon` / `authenticated`
+
+Prod Supabase `ofybwpwicjjtokwqxuxe`, PostGIS table `public.spatial_ref_sys`. Flagged weekly by the Security Advisor since 2026-10-27 ("RLS Disabled in Public", the project's only error-level lint).
+
+**Issue.** RLS is off and both `anon` and `authenticated` hold full DML (INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, in addition to SELECT). Anyone holding the app's publishable anon key can `DELETE /rest/v1/spatial_ref_sys` through PostgREST, which would break the PostGIS coordinate lookups behind gym-location geo queries.
+
+**Why it is not fixed.** Verified 2026-12-15: the table is owned by `supabase_admin` and its grants were made by `supabase_admin`. The SQL-editor / direct-connection role `postgres` is not a superuser, is not a member of `supabase_admin`, and holds no GRANT OPTION, so its REVOKE is a silent no-op (it ran, returned "Success. No rows returned", and the grants were unchanged on re-check) and `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` fails with "must be owner". The Advisor's own "Resolve" button only prefills the RLS-enable statement, so it hits the same wall. Only `supabase_admin` can remediate this, which on Supabase hosted means a support ticket.
+
+**Risk accepted (2026-12-15).** The exposure is destructive-only, not a data breach: `spatial_ref_sys` is a public reference table, the real application data sits behind the Spring BFF on RLS-on tables, and the table is recoverable (repopulate from PostGIS standard SRIDs). Logged here instead of filing a support ticket for now.
+
+**Fix when picked up** (must run as `supabase_admin`; keep SELECT so PostGIS still works):
+
+```sql
+revoke insert, update, delete, truncate, references, trigger
+  on table public.spatial_ref_sys from anon, authenticated;
+```
+
+**Effort:** S, once `supabase_admin` access is arranged. Full diagnostic detail in memory `lesson_spatial_ref_sys_anon_write_exposure`.
+
+---
+
 ## Triage summary
 
 **61 findings total** (39 MEDIUM + 22 LOW), grouped by autonomy + impact:
