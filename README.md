@@ -6,7 +6,7 @@
 
 ## 데모
 
-https://github.com/user-attachments/assets/5594403a-e864-497b-83a5-0e98023bfe2d
+https://github.com/user-attachments/assets/cf30965a-13f9-44c0-9e3c-b1654f1a9999
 
 <p align="center"><sub>▶ 재생 버튼을 누르면 소리와 함께 재생됩니다(볼륨·전체화면 지원). 지도 검색 → 브랜드·부위 필터 → 머신 상세 → 커뮤니티 사진 갤러리 → 길찾기 → 관리자 콘솔까지 실제 사용 흐름입니다.</sub></p>
 
