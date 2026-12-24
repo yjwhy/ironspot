@@ -6,9 +6,9 @@ import type { PromoteContributionRequest } from '@/shared/generated/model/promot
 
 import { adminKeys } from '../query-keys';
 
-const TOAST_PROMOTED = '머신을 승격했어요';
+const TOAST_PROMOTED = '머신을 승인했어요';
 const TOAST_MERGED = '기존 머신과 합쳤어요';
-const TOAST_ERROR = '승격에 실패했어요';
+const TOAST_ERROR = '승인 처리에 실패했어요';
 
 interface UsePromoteContributionOptions {
   onSuccess?: () => void;

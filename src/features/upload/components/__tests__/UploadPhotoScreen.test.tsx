@@ -33,10 +33,13 @@ jest.mock('expo-image-picker', () => ({
   MediaTypeOptions: { Images: 'Images' },
 }));
 
+// Shared resize spy so a test can assert the compression preserves aspect
+// ratio (width only) rather than forcing a square that distorts tall labels.
+const mockResize = jest.fn();
 jest.mock('expo-image-manipulator', () => ({
   ImageManipulator: {
     manipulate: jest.fn(() => ({
-      resize: jest.fn(),
+      resize: mockResize,
       renderAsync: jest.fn(() =>
         Promise.resolve({
           saveAsync: jest.fn(() => Promise.resolve({ uri: 'file:///compressed.webp' })),
@@ -167,6 +170,29 @@ describe('UploadPhotoScreen', () => {
           compressedUri: 'file:///compressed.webp',
         },
       });
+    });
+  });
+
+  it('compresses by width only so a tall label is not squished (Vision OCR regression)', async () => {
+    mockUseCameraPermissions.mockReturnValue([
+      buildPermission({ granted: true }),
+      jest.fn(),
+      jest.fn(),
+    ]);
+    mockLaunchImageLibraryAsync.mockResolvedValue({
+      canceled: false,
+      assets: [{ uri: 'file:///original.jpg', width: 404, height: 1518 }],
+    });
+
+    const { getByLabelText } = render(<UploadPhotoScreen />);
+
+    fireEvent.press(getByLabelText('갤러리에서 선택'));
+
+    // Passing both width and height forces a square and distorts the image,
+    // which made Google Vision read garbage off a tall equipment label. The
+    // fix passes width only; exact-match asserts no height key slipped back in.
+    await waitFor(() => {
+      expect(mockResize).toHaveBeenCalledWith({ width: 1200 });
     });
   });
 
