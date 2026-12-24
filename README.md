@@ -6,7 +6,9 @@
 
 ## 데모
 
-https://github.com/user-attachments/assets/cf30965a-13f9-44c0-9e3c-b1654f1a9999
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/cf30965a-13f9-44c0-9e3c-b1654f1a9999" controls width="300"></video>
+</div>
 
 <p align="center"><sub>지도 검색 → 브랜드·부위 필터 → 머신 상세 → 커뮤니티 사진 갤러리 → 길찾기 → 관리자 콘솔까지 실제 사용 흐름입니다.</sub></p>
 
