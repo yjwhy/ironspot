@@ -18,10 +18,13 @@ jest.mock('expo-image-picker', () => ({
   launchImageLibraryAsync: jest.fn(),
 }));
 
+// Shared resize spy so a test can assert the compression preserves aspect
+// ratio (width only) rather than forcing a square that distorts tall labels.
+const mockResize = jest.fn();
 jest.mock('expo-image-manipulator', () => ({
   ImageManipulator: {
     manipulate: jest.fn(() => ({
-      resize: jest.fn(),
+      resize: mockResize,
       renderAsync: jest.fn(() =>
         Promise.resolve({
           saveAsync: jest.fn(() => Promise.resolve({ uri: 'file:///compressed.webp' })),
@@ -133,6 +136,23 @@ describe('UploadMachinePhotoScreen', () => {
       data: { gymId: 'gym-1', templateId: TEMPLATE_ID, photoId: 'photo-1' },
     });
     expect(mockReplace).toHaveBeenCalled();
+  });
+
+  it('compresses by width only so a tall photo is not squished', async () => {
+    mockMutations();
+    mockLaunchImageLibraryAsync.mockResolvedValue({
+      canceled: false,
+      assets: [{ uri: 'file:///picked.jpg', width: 404, height: 1518 }],
+    });
+
+    const { getByLabelText } = render(<UploadMachinePhotoScreen />);
+    fireEvent.press(getByLabelText('갤러리에서 선택'));
+
+    // Both width and height forces a square and distorts the image; the fix
+    // passes width only. Exact-match asserts no height key slipped back in.
+    await waitFor(() => {
+      expect(mockResize).toHaveBeenCalledWith({ width: 1200 });
+    });
   });
 
   it('shows an error toast when registration fails on the gallery path', async () => {
