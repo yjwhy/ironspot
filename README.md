@@ -7,10 +7,16 @@
 ## 데모
 
 <p align="center">
-  <img src="./ironspot-demo.gif" alt="IronSpot 데모" width="280" />
+  <a href="https://yjwhy.github.io/ironspot/" title="클릭하면 소리와 함께 재생됩니다">
+    <img src="./ironspot-demo.gif" alt="IronSpot 데모 (클릭하면 소리와 함께 재생)" width="280" />
+  </a>
 </p>
 
-<p align="center"><sub>지도 검색 → 브랜드·부위 필터 → 머신 상세 → 커뮤니티 사진 갤러리 → 길찾기 → 관리자 콘솔까지 실제 사용 흐름입니다. <a href="./ironspot-demo.mp4">전체 영상(소리 포함) 보기</a></sub></p>
+<p align="center">
+  <a href="https://yjwhy.github.io/ironspot/"><b>▶ 소리와 함께 전체 영상 재생</b></a>
+</p>
+
+<p align="center"><sub>위 미리보기(gif)는 소리가 없습니다. 재생 버튼·볼륨 조절이 되는 전체 영상은 <a href="https://yjwhy.github.io/ironspot/">데모 페이지</a>에서 볼 수 있습니다. 지도 검색 → 브랜드·부위 필터 → 머신 상세 → 커뮤니티 사진 갤러리 → 길찾기 → 관리자 콘솔까지 실제 사용 흐름입니다.</sub></p>
 
 ## 핵심 기능 (Phase 1 → 3)
 
