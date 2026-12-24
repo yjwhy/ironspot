@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IronSpot 데모</title>
+<meta name="description" content="IronSpot 앱 데모 영상 — 지도 검색부터 관리자 콘솔까지 실제 사용 흐름." />
+<style>
+  :root {
+    --bg: #0e0e12;
+    --card: #17171d;
+    --text: #f2f2f4;
+    --muted: #9a9aa5;
+    --accent: #f5a623;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 48px;
+  }
+  header { text-align: center; margin-bottom: 20px; }
+  .brand { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+  .brand span { color: var(--accent); }
+  .tagline { color: var(--muted); font-size: 15px; margin-top: 6px; }
+  .player {
+    width: 100%;
+    max-width: 380px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+  video {
+    width: 100%;
+    max-height: 78vh;
+    border-radius: 12px;
+    display: block;
+    background: #000;
+  }
+  .caption {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+    max-width: 380px;
+    text-align: center;
+    margin-top: 18px;
+  }
+  .caption b { color: var(--text); font-weight: 600; }
+  .links { margin-top: 22px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid #2a2a33;
+    padding: 8px 16px;
+    border-radius: 999px;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .links a:hover { color: var(--text); border-color: var(--accent); }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">Iron<span>Spot</span></div>
+    <div class="tagline">내 주변 헬스장 머신 찾기 · 데모</div>
+  </header>
+
+  <div class="player">
+    <video
+      controls
+      playsinline
+      preload="metadata"
+      poster="poster.png"
+      src="https://raw.githubusercontent.com/yjwhy/ironspot/main/ironspot-demo.mp4"
+    >
+      이 브라우저는 HTML5 비디오를 지원하지 않습니다.
+      <a href="https://raw.githubusercontent.com/yjwhy/ironspot/main/ironspot-demo.mp4">영상을 직접 내려받아 재생하세요.</a>
+    </video>
+  </div>
+
+  <p class="caption">
+    재생 버튼을 눌러 보세요(<b>소리 포함</b>, 볼륨 조절 가능).<br />
+    지도 검색 → 브랜드·부위 필터 → 머신 상세 → 커뮤니티 사진 갤러리 → 길찾기 → 관리자 콘솔까지 실제 사용 흐름입니다.
+  </p>
+
+  <nav class="links">
+    <a href="https://github.com/yjwhy/ironspot">← 저장소로 돌아가기</a>
+    <a href="https://raw.githubusercontent.com/yjwhy/ironspot/main/ironspot-demo.mp4">영상 파일 받기</a>
+  </nav>
+</body>
+</html>
