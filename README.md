@@ -4,6 +4,14 @@
 
 **상태:** 설계 완료, Phase 1 구현 준비 중
 
+## 데모
+
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/cf30965a-13f9-44c0-9e3c-b1654f1a9999" controls width="300"></video>
+</div>
+
+<p align="center"><sub>지도 검색 → 브랜드·부위 필터 → 머신 상세 → 커뮤니티 사진 갤러리 → 길찾기 → 관리자 콘솔까지 실제 사용 흐름입니다.</sub></p>
+
 ## 핵심 기능 (Phase 1 → 3)
 
 - **Phase 1:** 지도 기반 헬스장/머신 검색, 필터링, 사진 갤러리 (읽기 전용)

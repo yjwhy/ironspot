@@ -57,7 +57,7 @@ describe('usePromoteContribution', () => {
     });
 
     expect(burnt.toast).toHaveBeenCalledWith(
-      expect.objectContaining({ title: '머신을 승격했어요', preset: 'done' }),
+      expect.objectContaining({ title: '머신을 승인했어요', preset: 'done' }),
     );
     expect(invalidateSpy).toHaveBeenCalledWith({
       queryKey: adminKeys.pendingContributions(),
@@ -94,7 +94,7 @@ describe('usePromoteContribution', () => {
     });
 
     expect(burnt.toast).toHaveBeenCalledWith(
-      expect.objectContaining({ title: '머신을 승격했어요', preset: 'done' }),
+      expect.objectContaining({ title: '머신을 승인했어요', preset: 'done' }),
     );
   });
 
@@ -108,7 +108,7 @@ describe('usePromoteContribution', () => {
     });
 
     expect(burnt.toast).toHaveBeenCalledWith(
-      expect.objectContaining({ title: '승격에 실패했어요', preset: 'error' }),
+      expect.objectContaining({ title: '승인 처리에 실패했어요', preset: 'error' }),
     );
   });
 });

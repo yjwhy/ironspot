@@ -1,5 +1,6 @@
 import { toast } from 'burnt';
 import { CameraView, useCameraPermissions } from 'expo-camera';
+import { File } from 'expo-file-system';
 import { ImageManipulator } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -15,7 +16,7 @@ import { parseNaverPlaceParam } from '@/shared/lib/naver-place-schema';
 import { unwrapOrvalResponse } from '@/shared/lib/orval-response';
 import { pressedOpacity } from '@/shared/lib/pressable';
 
-import { PHOTO_FILENAME, PHOTO_MIME_TYPE, UPLOAD_IMAGE_FORMAT } from '../constants';
+import { UPLOAD_IMAGE_FORMAT } from '../constants';
 
 // Phase 5 follow-up G whole-machine capture step. Common terminus for both
 // the label-OCR path (UploadConfirmScreen pushes here after the user selects
@@ -33,7 +34,11 @@ const COMPRESS_QUALITY = 0.8;
 
 async function compressImage(uri: string): Promise<string> {
   const context = ImageManipulator.manipulate(uri);
-  context.resize({ width: COMPRESS_MAX_WIDTH, height: COMPRESS_MAX_WIDTH });
+  // Resize by width only: passing both width and height forces exact
+  // dimensions and distorts non-square photos (a tall equipment label
+  // squished into 1200x1200 made Google Vision OCR read garbage). With a
+  // single dimension expo-image-manipulator preserves the aspect ratio.
+  context.resize({ width: COMPRESS_MAX_WIDTH });
   try {
     const imageRef = await context.renderAsync();
     try {
@@ -56,8 +61,7 @@ async function compressImage(uri: string): Promise<string> {
 // registerWithPhoto's closure doesn't need to re-handle the unreachable
 // 'none' case (TypeScript can't otherwise prove it's gone).
 type SubmittableSelection =
-  | { kind: 'template'; templateId: string }
-  | { kind: 'freeForm'; text: string };
+  { kind: 'template'; templateId: string } | { kind: 'freeForm'; text: string };
 
 // Security E7: validate the deep-link selection JSON with Zod before
 // trusting it. Previously a malformed `templateId` (non-UUID) or 5MB
@@ -178,11 +182,10 @@ export function UploadMachinePhotoScreen() {
     const uploadResponse = await uploadPhoto({
       params: {},
       data: {
-        image: {
-          uri: compressedUri,
-          name: PHOTO_FILENAME,
-          type: PHOTO_MIME_TYPE,
-        } as unknown as Blob,
+        // Expo SDK 58 winter fetch rejects RN's { uri, name, type } descriptor
+        // ("Unsupported FormDataPart implementation"); expo-file-system's File
+        // implements Blob so the multipart part streams correctly.
+        image: new File(compressedUri) as unknown as Blob,
       },
     });
     const { photoId } = unwrapOrvalResponse(uploadResponse);

@@ -127,7 +127,7 @@ function PromoteSection({ gymMachineId }: { gymMachineId: string }) {
   });
 
   return (
-    <Section title="승격">
+    <Section title="승인 방식">
       <ModeTabs mode={mode} onChange={setMode} />
       <View className="mt-3">
         {mode === 'existing' && (
@@ -147,7 +147,7 @@ function PromoteSection({ gymMachineId }: { gymMachineId: string }) {
 function ModeTabs({ mode, onChange }: { mode: PromoteMode; onChange: (m: PromoteMode) => void }) {
   return (
     <View className="flex-row gap-2">
-      <ModeTab label="기존 매핑" value="existing" current={mode} onPress={onChange} />
+      <ModeTab label="기존 템플릿" value="existing" current={mode} onPress={onChange} />
       <ModeTab label="새 템플릿" value="newTemplate" current={mode} onPress={onChange} />
       <ModeTab label="새 브랜드" value="newBrandAndTemplate" current={mode} onPress={onChange} />
     </View>
@@ -263,7 +263,7 @@ function NewTemplateForm({ onSubmit, isPending }: FormProps) {
         onChange={setCategoryId}
         allowEmpty
       />
-      <Button label="승격" disabled={!canSubmit || isPending} onPress={submit} />
+      <Button label="승인" disabled={!canSubmit || isPending} onPress={submit} />
     </View>
   );
 }
@@ -347,7 +347,7 @@ function NewBrandAndTemplateForm({ onSubmit, isPending }: FormProps) {
         onChange={setCategoryId}
         allowEmpty
       />
-      <Button label="승격" disabled={!canSubmit || isPending} onPress={submit} />
+      <Button label="승인" disabled={!canSubmit || isPending} onPress={submit} />
     </View>
   );
 }

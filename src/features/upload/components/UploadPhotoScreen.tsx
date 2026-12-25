@@ -21,7 +21,11 @@ const COMPRESS_QUALITY = 0.8;
 
 async function compressImage(uri: string): Promise<string> {
   const context = ImageManipulator.manipulate(uri);
-  context.resize({ width: COMPRESS_MAX_WIDTH, height: COMPRESS_MAX_WIDTH });
+  // Resize by width only: passing both width and height forces exact
+  // dimensions and distorts non-square photos (a tall equipment label
+  // squished into 1200x1200 made Google Vision OCR read garbage). With a
+  // single dimension expo-image-manipulator preserves the aspect ratio.
+  context.resize({ width: COMPRESS_MAX_WIDTH });
   try {
     const imageRef = await context.renderAsync();
     try {
