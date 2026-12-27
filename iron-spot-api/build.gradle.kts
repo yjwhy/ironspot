@@ -63,6 +63,9 @@ dependencies {
     // OpenAPI (SpringDoc) — 3.x required for Spring Boot 4.x / Spring Framework 7.x
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
 
+    // Pin Jackson 2 (app code uses com.fasterxml.jackson; springdoc 3.3 moved to Jackson 3)
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.21.8")
+
     // JWT — Supabase Auth token validation via JWKS (ES256 asymmetric keys).
     // Supabase auto-migrated all projects from legacy HS256 shared secret to ECC P-256
     // signing keys (as of 2026-04). spring-boot-starter-oauth2-resource-server pulls
