@@ -65,15 +65,15 @@
 | ----------------------------------------------------------- | ------------------------------------- |
 | [아키텍처 설계](./docs/plans/architecture-design.md)        | 시스템 구조, DB 설계, Phase 전략      |
 | [UI 디자인](./docs/plans/ui-design.md)                      | 디자인 토큰, 와이어프레임, 애니메이션 |
-| [Phase 1 구현 계획](./docs/plans/phase-1/implementation.md) | 15개 Task로 나눈 상세 구현 가이드     |
+| [Phase 1 구현 계획](./docs/plans/phase-1/implementation.md) | Task로 나눈 상세 구현 가이드     |
 | [ADR 목록](./docs/adrs/README.md)                           | 기술 결정 기록 (17개)                 |
 
 ## 개발 환경
 
 - **Node.js:** 20+
-- **패키지 매니저:** pnpm (필수)
+- **패키지 매니저:** pnpm
 - **iOS/Android 빌드:** Expo EAS Build
-- **DB:** Supabase (Seoul 리전)
+- **DB:** Supabase
 
 ## 명령어
 
