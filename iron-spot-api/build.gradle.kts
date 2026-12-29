@@ -61,7 +61,7 @@ dependencies {
     implementation("org.jooq:jooq:3.21.10")
 
     // OpenAPI (SpringDoc) — 3.x required for Spring Boot 4.x / Spring Framework 7.x
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1")
 
     // Pin Jackson 2 (app code uses com.fasterxml.jackson; springdoc 3.3 moved to Jackson 3)
     implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
