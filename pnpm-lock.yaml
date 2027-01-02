@@ -186,8 +186,8 @@ importers:
         specifier: ~58.0.4
         version: 58.0.4(eslint@9.39.4(jiti@1.21.7))(typescript@6.0.3)
       eslint-config-prettier:
-        specifier: ^9.1.0
-        version: 9.1.2(eslint@9.39.4(jiti@1.21.7))
+        specifier: ^10.2.0
+        version: 10.3.0(eslint@9.39.4(jiti@1.21.7))
       eslint-import-resolver-typescript:
         specifier: ^4.4.6
         version: 4.4.6(@typescript-eslint/utils@8.63.0(eslint@9.39.4(jiti@1.21.7))(typescript@6.0.3))(eslint-plugin-import@2.32.0)(eslint@9.39.4(jiti@1.21.7))
@@ -5383,10 +5383,10 @@ packages:
     peerDependencies:
       eslint: '>=8.10'
 
-  eslint-config-prettier@9.1.2:
+  eslint-config-prettier@10.3.0:
     resolution:
       {
-        integrity: sha512-iI1f+D2ViGn+uvv5HuHVUamg8ll4tN+JRHGc6IJi4TP9Kl976C57fzPXgseXNs8v0iA8aSJpHsTWjDb9QJamGQ==,
+        integrity: sha512-eJ3JpQvSw06A4l9S+W+XrOV7ZvDRACHJHibU232CvdU++1dZ5LlbSwi6zbsajrloLpF8TX4uxCTIskIRVeKClQ==,
       }
     hasBin: true
     peerDependencies:
@@ -14464,7 +14464,7 @@ snapshots:
       - supports-color
       - typescript
 
-  eslint-config-prettier@9.1.2(eslint@9.39.4(jiti@1.21.7)):
+  eslint-config-prettier@10.3.0(eslint@9.39.4(jiti@1.21.7)):
     dependencies:
       eslint: 9.39.4(jiti@1.21.7)
 
